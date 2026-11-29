@@ -1,5 +1,23 @@
 import logging
 import os
+
+import os
+
+
+def train_models_if_needed():
+    os.makedirs("saved_models", exist_ok=True)
+    if not os.path.exists("saved_models/sentiment_model.pkl"):
+        print("Training sentiment model...")
+        exec(open("models/train_sentiment.py").read())
+    if not os.path.exists("saved_models/skill_matcher.pkl"):
+        print("Training skill matcher...")
+        exec(open("models/train_skill_matcher.py").read())
+    if not os.path.exists("saved_models/chatbot.pkl"):
+        print("Training chatbot...")
+        exec(open("models/train_chatbot.py").read())
+
+train_models_if_needed()
+
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, Request
