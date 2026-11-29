@@ -15,6 +15,8 @@ skills = {
     "Cybersecurity & Cryptography": "cybersecurity encryption secure communication data security authentication access control permission based security threat assessment",
     "API Integration": "REST API Gemini API Claude API Groq API Google Maps API third party integration HTTP requests JSON",
     "FastAPI & Backend": "FastAPI Python backend server API development CORS middleware routing Uvicorn server side",
+    "NLP & Healthcare AI (BioClinicalBERT)": "NLP natural language processing transformers BioClinicalBERT Hugging Face PyTorch healthcare clinical text classification symptom extraction disease prediction medical AI",
+    "Speech AI (Whisper & gTTS)": "speech recognition voice input OpenAI Whisper text to speech gTTS audio accessibility voice assistant",
     "Location & Mapping": "Google Maps Platform GPS tracking location services live tracking geolocation Leaflet mapping spatial",
 }
 
@@ -29,6 +31,8 @@ job_role_keywords = {
     "full stack developer": "frontend backend HTML CSS JavaScript database API integration web development server",
     "software engineer": "programming software development algorithms data structures problem solving backend frontend",
     "data scientist": "data analysis machine learning python statistics visualization pandas numpy model training",
+    "nlp engineer": "natural language processing transformers bert hugging face text classification pytorch language model",
+    "healthcare ai engineer": "healthcare clinical medical ai nlp disease prediction decision support patient data transformers",
     "cloud engineer": "cloud services firebase supabase deployment serverless backend infrastructure API",
 }
 

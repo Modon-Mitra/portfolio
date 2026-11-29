@@ -180,7 +180,7 @@ tr:hover td{background:rgba(255,255,255,.02);}
   <div class="login-card">
     <div class="login-logo">AS<span>.</span>Admin</div>
     <div class="login-sub">// RESTRICTED ACCESS</div>
-    <input class="login-input" type="password" id="pwd" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')login()"/>
+    <input class="login-input" type="password" id="pwd" placeholder="Enter admin key" autocomplete="off" onkeydown="if(event.key==='Enter')login()"/>
     <button class="login-btn" onclick="login()">Access Dashboard →</button>
     <div class="login-error" id="login-error"></div>
   </div>
@@ -272,21 +272,40 @@ tr:hover td{background:rgba(255,255,255,.02);}
 
 <script>
 const API = 'https://abhijeet-portfolio-api.onrender.com/api';
-const ADMIN_PASSWORD = 'abhijeet@admin2025';
+/* The admin key is checked by the SERVER (ADMIN_KEY environment variable on Render).
+   Nothing secret lives in this file any more. The key is kept in memory only. */
+let ADMIN_KEY = '';
+let refreshTimer = null;
+const AUTH = () => ({ 'X-Admin-Key': ADMIN_KEY });
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function login(){
-  const pwd = document.getElementById('pwd').value;
-  if(pwd === ADMIN_PASSWORD){
-    document.getElementById('login-screen').style.display = 'none';
-    document.getElementById('dashboard').style.display = 'block';
-    loadAll();
-    setInterval(loadAll, 30000);
-  } else {
-    document.getElementById('login-error').textContent = 'Incorrect password. Try again.';
+async function login(){
+  const key = document.getElementById('pwd').value;
+  const err = document.getElementById('login-error');
+  if(!key){ err.textContent = 'Enter the admin key.'; return; }
+  err.textContent = 'Checking... (the server may take a moment to wake up)';
+  try{
+    const r = await fetch(`${API}/admin/verify`, { headers: { 'X-Admin-Key': key } });
+    if(r.ok){
+      ADMIN_KEY = key;
+      err.textContent = '';
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      loadAll();
+      refreshTimer = setInterval(loadAll, 30000);
+    } else if(r.status === 503){
+      err.textContent = 'Admin is disabled: set the ADMIN_KEY environment variable on the server.';
+    } else {
+      err.textContent = 'Incorrect key. Try again.';
+    }
+  }catch(e){
+    err.textContent = 'Could not reach the server. Try again in a minute.';
   }
 }
 
 function logout(){
+  ADMIN_KEY = '';
+  clearInterval(refreshTimer);
   document.getElementById('login-screen').style.display = 'flex';
   document.getElementById('dashboard').style.display = 'none';
   document.getElementById('pwd').value = '';
@@ -304,7 +323,7 @@ async function loadVisitors(){
     const d = await r.json();
     document.getElementById('s-visitors').textContent = d.total_visitors;
 
-    const r2 = await fetch(`${API}/visitors/recent`);
+    const r2 = await fetch(`${API}/visitors/recent`, { headers: AUTH() });
     if(r2.ok){
       const visitors = await r2.json();
       const tbody = document.getElementById('visitors-table');
@@ -315,8 +334,8 @@ async function loadVisitors(){
       tbody.innerHTML = visitors.map((v,i)=>`
         <tr>
           <td class="td-mono">${i+1}</td>
-          <td class="td-mono">${v.ip_address||'—'}</td>
-          <td style="font-size:.75rem;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${(v.device||'—').split(' ').slice(0,4).join(' ')}</td>
+          <td class="td-mono">${esc(v.ip_address||'—')}</td>
+          <td style="font-size:.75rem;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc((v.device||'—').split(' ').slice(0,4).join(' '))}</td>
           <td class="td-mono">${new Date(v.visited_at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td>
         </tr>`).join('');
     }
@@ -327,7 +346,8 @@ async function loadVisitors(){
 
 async function loadComments(){
   try{
-    const r = await fetch(`${API}/comments/all`);
+    const r = await fetch(`${API}/comments/admin/all`, { headers: AUTH() });
+    if(!r.ok) throw new Error('HTTP '+r.status);
     const comments = await r.json();
     document.getElementById('s-comments').textContent = comments.length;
     document.getElementById('comment-count-badge').textContent = comments.length + ' messages';
@@ -352,9 +372,9 @@ async function loadComments(){
     tbody.innerHTML = comments.map((c,i)=>`
       <tr>
         <td class="td-mono">${i+1}</td>
-        <td style="font-weight:600">${c.name}</td>
-        <td style="font-size:.82rem;color:var(--text);max-width:280px;">${c.message.slice(0,80)}${c.message.length>80?'...':''}</td>
-        <td><span class="badge ${badgeClass(c.sentiment)}">${c.sentiment||'—'}</span></td>
+        <td style="font-weight:600">${esc(c.name)}${c.email?`<div class="td-mono" style="font-weight:400;font-size:.65rem">${esc(c.email)}</div>`:''}</td>
+        <td style="font-size:.82rem;color:var(--text);max-width:280px;">${esc(c.message.slice(0,80))}${c.message.length>80?'...':''}</td>
+        <td><span class="badge ${badgeClass(c.sentiment)}">${esc(c.sentiment||'—')}</span></td>
         <td class="td-mono">${new Date(c.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</td>
         <td><button class="del-btn" onclick="deleteComment(${c.id})">Delete</button></td>
       </tr>`).join('');
@@ -378,7 +398,7 @@ async function loadClicks(){
       .map(s=>`
         <div class="click-row">
           <div class="click-header">
-            <span class="click-section">${s.section}</span>
+            <span class="click-section">${esc(s.section)}</span>
             <span class="click-count">${s.visits} visits · ${s.avg_dwell}s avg</span>
           </div>
           <div class="click-bar">
@@ -393,9 +413,10 @@ async function loadClicks(){
 async function deleteComment(id){
   if(!confirm('Delete this comment?')) return;
   try{
-    await fetch(`${API}/comments/delete/${id}`,{method:'DELETE'});
+    const r = await fetch(`${API}/comments/delete/${id}`,{method:'DELETE', headers: AUTH()});
+    if(!r.ok) throw new Error('HTTP '+r.status);
     loadComments();
-  }catch(e){alert('Could not delete. Make sure backend is running.');}
+  }catch(e){alert('Could not delete. Check that the server is running and the admin key is valid.');}
 }
 </script>
 </body>

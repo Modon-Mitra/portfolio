@@ -4,6 +4,12 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Abhijeet Sengupta — AI & Security Engineer</title>
+<meta name="description" content="Portfolio of Abhijeet Sengupta — AI systems, healthcare NLP, quantum cryptography and Android development. Creator of a UK-registered hybrid QKD–PQC design."/>
+<meta name="theme-color" content="#03060e"/>
+<meta property="og:title" content="Abhijeet Sengupta — AI & Security Engineer"/>
+<meta property="og:description" content="AI systems, healthcare NLP, quantum cryptography and Android development."/>
+<meta property="og:type" content="website"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2303060e'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='800' font-size='30' fill='%2300e5ff'%3EAS%3C/text%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
@@ -28,7 +34,7 @@
   --amber:#ffbe0b;
   --text:#e8eaf6;
   --text2:#b0bec5;
-  --muted:#546e8a;
+  --muted:#8399b3;
   --font-display:'Syne',sans-serif;
   --font-body:'DM Sans',sans-serif;
   --font-mono:'JetBrains Mono',monospace;
@@ -47,7 +53,7 @@ body{
   font-family:var(--font-body);
   overflow-x:hidden;
   line-height:1.7;
-  cursor:none;
+  
 }
 body.loaded #loader{opacity:0;pointer-events:none;}
 
@@ -95,7 +101,7 @@ body:has(button:hover) #cursor-ring{width:52px;height:52px;border-color:var(--pu
   font-family:var(--font-display);
   font-size:4rem;font-weight:800;
   letter-spacing:-.04em;
-  animation:glitch-load 2s steps(1) forwards;
+  animation:glitch-load .8s steps(1) forwards;
 }
 .loader-logo .l-cyan{color:var(--cyan);}
 .loader-progress-wrap{
@@ -107,7 +113,7 @@ body:has(button:hover) #cursor-ring{width:52px;height:52px;border-color:var(--pu
   height:100%;width:0;
   background:linear-gradient(90deg,var(--cyan),var(--purple));
   border-radius:1px;
-  animation:load-progress 2.2s var(--ease-out-expo) forwards;
+  animation:load-progress 1s var(--ease-out-expo) forwards;
 }
 .loader-text{
   font-family:var(--font-mono);
@@ -173,7 +179,7 @@ nav{
   backdrop-filter:blur(24px);
   border-bottom:1px solid var(--border);
   transform:translateY(-100%);
-  animation:nav-enter .8s var(--ease-out-expo) 2.4s forwards;
+  animation:nav-enter .8s var(--ease-out-expo) 1s forwards;
 }
 @keyframes nav-enter{to{transform:translateY(0);}}
 .nav-logo{
@@ -235,7 +241,7 @@ nav{
   border:1px solid var(--border2);
   padding:.4rem 1rem;border-radius:999px;
   background:rgba(0,229,255,.04);
-  opacity:0;animation:fade-up .7s var(--ease-out-expo) 2.5s forwards;
+  opacity:0;animation:fade-up .7s var(--ease-out-expo) 1.1s forwards;
 }
 .hero-tag-dot{
   width:5px;height:5px;background:var(--cyan);
@@ -253,9 +259,9 @@ nav{
   display:block;
   opacity:0;transform:translateY(100%);
 }
-.hero-name .line:nth-child(1){animation:line-enter .9s var(--ease-out-expo) 2.7s forwards;}
+.hero-name .line:nth-child(1){animation:line-enter .9s var(--ease-out-expo) 1.3s forwards;}
 .hero-name .line:nth-child(2){
-  animation:line-enter .9s var(--ease-out-expo) 2.9s forwards;
+  animation:line-enter .9s var(--ease-out-expo) 1.5s forwards;
   color:transparent;
   -webkit-text-stroke:1.5px var(--cyan);
   filter:drop-shadow(0 0 20px rgba(0,229,255,.3));
@@ -265,7 +271,7 @@ nav{
   margin:1.2rem 0 1.8rem;
   font-family:var(--font-mono);font-size:1.05rem;
   color:var(--muted);min-height:1.6rem;
-  opacity:0;animation:fade-up .7s var(--ease-out-expo) 3.1s forwards;
+  opacity:0;animation:fade-up .7s var(--ease-out-expo) 1.7s forwards;
 }
 #typed{color:var(--cyan);}
 .cursor-blink{
@@ -278,16 +284,16 @@ nav{
   font-size:1.05rem;color:var(--text2);
   max-width:540px;line-height:1.9;
   margin-bottom:2.5rem;
-  opacity:0;animation:fade-up .7s var(--ease-out-expo) 3.3s forwards;
+  opacity:0;animation:fade-up .7s var(--ease-out-expo) 1.9s forwards;
 }
 .hero-desc strong{color:var(--text);}
 .hero-btns{
   display:flex;gap:1rem;flex-wrap:wrap;
-  opacity:0;animation:fade-up .7s var(--ease-out-expo) 3.5s forwards;
+  opacity:0;animation:fade-up .7s var(--ease-out-expo) 2.1s forwards;
 }
 .hero-social{
   display:flex;gap:1rem;margin-top:2rem;
-  opacity:0;animation:fade-up .7s var(--ease-out-expo) 3.7s forwards;
+  opacity:0;animation:fade-up .7s var(--ease-out-expo) 2.3s forwards;
 }
 .social-link{
   width:38px;height:38px;border-radius:8px;
@@ -303,7 +309,7 @@ nav{
 .hero-right{
   flex-shrink:0;
   opacity:0;
-  animation:photo-enter 1.2s var(--ease-out-expo) 3s forwards;
+  animation:photo-enter 1.2s var(--ease-out-expo) 1.6s forwards;
 }
 @keyframes photo-enter{
   from{opacity:0;transform:translateX(40px);}
@@ -337,7 +343,7 @@ nav{
   content:'';position:absolute;
   top:0;left:-100%;width:100%;height:100%;
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);
-  animation:shimmer 4s ease-in-out 4s infinite;
+  animation:shimmer 4s ease-in-out 2.5s infinite;
   z-index:2;
 }
 @keyframes shimmer{0%{left:-100%;}100%{left:200%;}}
@@ -577,7 +583,7 @@ section{position:relative;z-index:1;}
   font-family:var(--font-mono);font-size:.72rem;
   padding:.7rem 1.4rem;border:none;
   background:transparent;color:var(--muted);
-  cursor:none;transition:all .25s;
+  transition:all .25s;
   text-transform:uppercase;letter-spacing:.1em;
   position:relative;border-bottom:2px solid transparent;
   margin-bottom:-1px;
@@ -602,7 +608,7 @@ section{position:relative;z-index:1;}
   padding:.85rem 1.2rem;color:var(--text);
   font-family:var(--font-body);font-size:.92rem;
   outline:none;transition:border-color .25s;
-  cursor:none;
+  
 }
 .ml-input:focus{border-color:var(--cyan);}
 .ml-input::placeholder{color:var(--muted);}
@@ -684,7 +690,7 @@ textarea.ml-input{resize:vertical;min-height:100px;}
   color:var(--text);font-family:var(--font-body);
   font-size:.92rem;outline:none;
   transition:border-color .25s;width:100%;
-  cursor:none;
+  
 }
 .form-input:focus{border-color:var(--cyan);}
 .form-input::placeholder{color:var(--muted);}
@@ -752,7 +758,7 @@ footer{
   font-weight:700;font-size:.88rem;
   font-family:var(--font-display);
   letter-spacing:.02em;text-decoration:none;
-  border:none;cursor:none;
+  border:none;
   transition:all .3s var(--ease-out-expo);
   position:relative;overflow:hidden;
 }
@@ -772,13 +778,13 @@ footer{
   border:1px solid var(--border);color:var(--text);
   padding:.85rem 2rem;border-radius:8px;
   font-size:.88rem;text-decoration:none;
-  transition:all .3s;cursor:none;background:transparent;
+  transition:all .3s;background:transparent;
 }
 .btn-outline:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,.04);}
 .btn-ml{
   background:var(--cyan);color:#000;border:none;
   padding:.85rem 1.5rem;border-radius:8px;
-  font-weight:700;font-size:.82rem;cursor:none;
+  font-weight:700;font-size:.82rem;
   font-family:var(--font-display);white-space:nowrap;
   transition:all .3s;
 }
@@ -855,7 +861,7 @@ footer{
   background:rgba(255,255,255,.06);
   border:1px solid var(--border);
   color:var(--muted);font-size:.9rem;
-  cursor:none;transition:all .2s;
+  transition:all .2s;
   display:flex;align-items:center;justify-content:center;
 }
 .cert-lb-close:hover{background:rgba(247,37,133,.15);border-color:var(--pink);color:var(--pink);}
@@ -922,9 +928,121 @@ footer{
   .hero-name{font-size:3rem;}
   .comment-form-card{position:static;}
 }
+
+/* ═══════════════════════════════════════
+   POLISH (v2)
+═══════════════════════════════════════ */
+html.has-cursor, html.has-cursor *{cursor:none !important;}
+#cursor,#cursor-ring{display:none;}
+html.has-cursor #cursor,html.has-cursor #ring,html.has-cursor #cursor-ring{display:block;}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px;}
+.skip-link{position:fixed;left:1rem;top:-4rem;z-index:20000;background:var(--cyan);color:#000;padding:.6rem 1rem;border-radius:8px;font-weight:700;text-decoration:none;transition:top .2s;}
+.skip-link:focus{top:1rem;}
+#scroll-progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:200;background:linear-gradient(90deg,var(--cyan),var(--purple));}
+
+/* mobile nav */
+.nav-toggle{display:none;background:transparent;border:1px solid var(--border);color:var(--text);width:40px;height:40px;border-radius:10px;align-items:center;justify-content:center;flex-direction:column;gap:5px;}
+.nav-toggle span{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform .3s,opacity .3s;}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* toast (server wake-up notice) */
+#toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,140%);z-index:9500;max-width:min(92vw,520px);
+  background:var(--card2);border:1px solid var(--border2);border-radius:12px;padding:.8rem 1.1rem;
+  font-family:var(--font-mono);font-size:.72rem;color:var(--text2);line-height:1.6;box-shadow:0 12px 40px rgba(0,0,0,.5);
+  transition:transform .5s var(--ease-out-expo);display:flex;gap:.7rem;align-items:center;}
+#toast.show{transform:translate(-50%,0);}
+
+/* spinner + inline states */
+.spinner{display:inline-block;width:13px;height:13px;border:2px solid var(--border2);border-top-color:var(--cyan);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:.5rem;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.state-error{color:var(--pink);}
+.state-muted{color:var(--muted);}
+.retry-btn{margin-top:.8rem;background:transparent;border:1px solid var(--border2);color:var(--cyan);border-radius:8px;padding:.45rem 1rem;font-family:var(--font-mono);font-size:.72rem;}
+.retry-btn:hover{background:rgba(0,229,255,.06);}
+button:disabled{opacity:.55;pointer-events:none;}
+
+/* example chips */
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:-.4rem 0 1.2rem;}
+.chip{font-family:var(--font-mono);font-size:.68rem;color:var(--text2);background:rgba(0,229,255,.04);border:1px solid var(--border2);border-radius:999px;padding:.35rem .8rem;transition:all .2s;}
+.chip:hover{color:var(--cyan);background:rgba(0,229,255,.1);transform:translateY(-1px);}
+
+/* projects */
+.project-status{font-family:var(--font-mono);font-size:.62rem;display:inline-flex;align-items:center;gap:.45rem;padding:.22rem .7rem;border-radius:999px;border:1px solid;letter-spacing:.04em;margin-bottom:.9rem;align-self:flex-start;}
+.project-status::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;}
+.status-reg{color:var(--amber);border-color:rgba(255,190,11,.3);background:rgba(255,190,11,.06);}
+.status-live{color:var(--green);border-color:rgba(0,245,160,.3);background:rgba(0,245,160,.06);}
+.status-dev{color:#c77dff;border-color:rgba(157,78,221,.35);background:rgba(157,78,221,.07);}
+.project-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:.6rem;margin:0 0 1.4rem;}
+.metric{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:.65rem .5rem;text-align:center;}
+.metric b{display:block;font-family:var(--font-display);font-size:1.05rem;color:var(--cyan);line-height:1.2;}
+.metric span{font-family:var(--font-mono);font-size:.6rem;color:var(--muted);}
+.project-points{list-style:none;margin:0 0 1.3rem;display:flex;flex-direction:column;gap:.5rem;}
+.project-points li{position:relative;padding-left:1.1rem;color:var(--text2);font-size:.84rem;line-height:1.7;}
+.project-points li::before{content:'▹';position:absolute;left:0;color:var(--cyan);}
+.project-card{background-image:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(0,229,255,.06),transparent 45%);}
+.project-card.featured{background-image:linear-gradient(135deg,var(--card),rgba(0,229,255,.02)),radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(0,229,255,.07),transparent 45%);}
+
+/* certificates */
+.cert-thumb.icon-thumb{font-size:2.6rem;flex-direction:column;gap:.4rem;}
+.cert-card a.cert-link{position:absolute;inset:0;z-index:2;}
+
+/* comments */
+.comment-head{display:flex;align-items:center;gap:.8rem;}
+.avatar{width:36px;height:36px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:.85rem;color:#000;background:linear-gradient(135deg,var(--cyan),var(--purple));}
+.comment-meta{margin-bottom:.8rem;}
+
+/* skip the heavy intro for people who ask for less motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important;}
+  #loader{display:none;}
+  nav{transform:none;}
+  .hero-tag,.hero-name .line,.hero-role-wrap,.hero-desc,.hero-btns,.hero-social,.hero-right{opacity:1;transform:none;}
+  .reveal,.reveal-left,.reveal-right{opacity:1;transform:none;}
+  .marquee-track{animation:none;}
+}
+
+/* responsive */
+@media(max-width:900px){
+  .nav-toggle{display:flex;}
+  .nav-links{display:flex;position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;
+    background:rgba(3,6,14,.97);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);
+    padding:.5rem 1.5rem 1rem;transform:translateY(-12px);opacity:0;pointer-events:none;transition:all .3s var(--ease-out-expo);}
+  .nav-links.open{transform:none;opacity:1;pointer-events:all;}
+  .nav-links a{display:block;padding:.95rem 0;font-size:.85rem;border-bottom:1px solid var(--border);}
+  .nav-links li:last-child a{border-bottom:none;}
+  .nav-links a::after{display:none;}
+  .section-divider{margin:0 1.5rem;}
+  .photo-badge{right:-8px;}
+  .photo-stats{left:-8px;}
+}
+@media(max-width:600px){
+  .section-inner{padding:4rem 1.25rem;}
+  #hero{padding:6rem 1.25rem 3rem;}
+  .hero-name{font-size:2.8rem;}
+  .hero-desc{font-size:.98rem;}
+  .hero-btns .btn-primary,.hero-btns .btn-outline{flex:1;justify-content:center;white-space:nowrap;padding:.85rem 1rem;}
+  .nav-counter{display:none;}
+  .form-row{grid-template-columns:1fr;}
+  .ml-card{padding:1.25rem;}
+  .ml-input-group{flex-direction:column;}
+  .btn-ml{width:100%;}
+  .ml-tabs{overflow-x:auto;scrollbar-width:none;}
+  .ml-tab{white-space:nowrap;padding:.7rem 1rem;}
+  .project-header{padding:1.4rem 1.3rem .8rem;}
+  .project-body{padding:0 1.3rem 1.4rem;}
+  .about-stats{grid-template-columns:1fr 1fr;}
+  .footer-links{flex-direction:column;gap:.6rem;}
+  .chat-msg{max-width:94%;}
+}
 </style>
 </head>
 <body>
+
+<a class="skip-link" href="#about">Skip to content</a>
+<div id="scroll-progress"></div>
+<div id="toast" role="status" aria-live="polite"><span class="spinner"></span><span id="toast-text"></span></div>
 
 <!-- CURSOR -->
 <div id="cursor"></div>
@@ -946,7 +1064,7 @@ footer{
 <!-- NAV -->
 <nav>
   <a class="nav-logo" href="#">AS<span class="dot">.</span></a>
-  <ul class="nav-links">
+  <ul class="nav-links" id="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#certificates">Certificates</a></li>
@@ -958,6 +1076,7 @@ footer{
       <span class="counter-dot"></span>
       <span id="visitor-count">Loading...</span>
     </div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
@@ -976,7 +1095,7 @@ footer{
       <span id="typed"></span><span class="cursor-blink"></span>
     </div>
     <p class="hero-desc">
-      MCA student building <strong>intelligent systems</strong> at the intersection of AI, quantum cryptography and secure software. Creator of a <strong>UK-registered cryptographic algorithm</strong> and multi-agent AI platforms that solve real-world problems.
+      MTech Data Science student building <strong>intelligent systems</strong> at the intersection of AI, healthcare NLP, quantum cryptography and secure software. Creator of a <strong>UK-registered cryptographic design</strong>, a clinical decision-support system and multi-agent AI platforms that solve real-world problems.
     </p>
     <div class="hero-btns">
       <a href="#projects" class="btn-primary">View Projects →</a>
@@ -1007,7 +1126,7 @@ footer{
         <div class="photo-corner br"></div>
       </div>
       <div class="photo-badge">
-        MCA Candidate<span class="pb-label">BP Poddar Institute · Kolkata</span>
+        MTech · Data Science<span class="pb-label">BP Poddar Institute · Kolkata</span>
       </div>
     </div>
   </div>
@@ -1026,15 +1145,15 @@ footer{
     <div class="about-grid">
       <div class="reveal-left">
         <div class="about-text">
-          <p>I'm an <strong>MCA student</strong> at BP Poddar Institute of Management and Technology, Kolkata, with a deep passion for building systems that are both intelligent and secure.</p>
-          <p>My work spans <strong>multi-agent AI architectures</strong>, quantum cryptography, Android development, and full-stack engineering. I've built platforms integrating real-time data with autonomous decision-making, and designed a <strong>hybrid QKD-PQC cryptographic algorithm</strong> now registered as a UK Intellectual Property design.</p>
+          <p>I'm an <strong>MCA graduate</strong> now pursuing an <strong>MTech in Data Science</strong> at BP Poddar Institute of Management and Technology, Kolkata, with a deep passion for building systems that are both intelligent and secure.</p>
+          <p>My work spans <strong>multi-agent AI architectures</strong>, <strong>healthcare NLP</strong> with BioClinicalBERT, quantum cryptography, Android development, and full-stack engineering. I've built platforms integrating real-time data with autonomous decision-making, and designed a <strong>hybrid QKD-PQC cryptographic algorithm</strong> now registered as a UK Intellectual Property design.</p>
           <p>I thrive at the edge of what's possible — combining academic rigour with hands-on engineering to solve problems that matter, particularly in the domains of <strong>personal safety and secure communication</strong>.</p>
         </div>
         <div class="about-stats">
-          <div class="stat-card"><div class="stat-num">2+</div><div class="stat-label">Major Projects</div></div>
+          <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">Major Projects</div></div>
           <div class="stat-card"><div class="stat-num">1</div><div class="stat-label">UK Registered Design</div></div>
-          <div class="stat-card"><div class="stat-num">8.10</div><div class="stat-label">BCA SGPA</div></div>
-          <div class="stat-card"><div class="stat-num">6+</div><div class="stat-label">Tech Stacks</div></div>
+          <div class="stat-card"><div class="stat-num">8.03</div><div class="stat-label">MCA CGPA</div></div>
+          <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Certifications</div></div>
         </div>
       </div>
       <div class="skills-wrap reveal-right">
@@ -1064,38 +1183,6 @@ footer{
     <h2 class="section-title reveal">Projects</h2>
     <div class="projects-grid">
 
-      <!-- SURAKSHAAI -->
-      <div class="project-card featured reveal">
-        <div class="project-header">
-          <div class="project-icon-wrap">🛡️</div>
-          <div class="project-tags">
-            <span class="project-tag">AI</span>
-            <span class="project-tag">Android</span>
-            <span class="project-tag">Safety</span>
-          </div>
-        </div>
-        <div class="project-body">
-          <h3 class="project-title">SurakshaAI — Women Safety & Emergency Response</h3>
-          <p class="project-desc">An intelligent personal safety platform with multi-agent AI that proactively detects threats, triggers smart SOS with live location, collects evidence automatically, and provides real-time emotional and crisis support — reducing emergency response time through autonomous decision-making with minimal user interaction.</p>
-          <div class="project-tech">
-            <span class="tech-pill">Java / Android SDK</span>
-            <span class="tech-pill">TensorFlow Lite</span>
-            <span class="tech-pill">Claude API</span>
-            <span class="tech-pill">Groq API</span>
-            <span class="tech-pill">Firebase</span>
-            <span class="tech-pill">Google Maps</span>
-            <span class="tech-pill">Supabase</span>
-            <span class="tech-pill">WorkManager</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/Modon-Mitra/Suraksha-AI" target="_blank" rel="noopener" class="proj-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-              GitHub
-            </a>
-          </div>
-        </div>
-      </div>
-
       <!-- QUANTUM CRYPTOGRAPHY -->
       <div class="project-card featured reveal" style="transition-delay:.1s">
         <div class="project-header">
@@ -1107,6 +1194,7 @@ footer{
           </div>
         </div>
         <div class="project-body">
+          <span class="project-status status-reg">UK Registered Design · No. 6505034</span>
           <h3 class="project-title">Hybrid QKD–PQC Cryptographic Algorithm</h3>
           <p class="project-desc">A novel hybrid cryptographic model integrating Quantum Key Distribution and Post-Quantum Cryptography to ensure secure communication in the quantum era. Simulated on Qiskit, evaluated against quantum and classical attack scenarios. Officially registered as UK Intellectual Property Design No: 6505034.</p>
           <div class="project-tech">
@@ -1134,6 +1222,87 @@ footer{
         </div>
       </div>
 
+      <!-- SURAKSHAAI -->
+      <div class="project-card featured reveal">
+        <div class="project-header">
+          <div class="project-icon-wrap">🛡️</div>
+          <div class="project-tags">
+            <span class="project-tag">AI</span>
+            <span class="project-tag">Android</span>
+            <span class="project-tag">Safety</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <span class="project-status status-dev">Android app built · Hardware in development</span>
+          <h3 class="project-title">SurakshaAI — Women Safety & Emergency Response</h3>
+          <p class="project-desc">An intelligent personal safety platform with multi-agent AI that proactively detects threats, triggers smart SOS with live location, collects evidence automatically, and provides real-time emotional and crisis support — reducing emergency response time through autonomous decision-making with minimal user interaction.</p>
+          <div class="project-tech">
+            <span class="tech-pill">Java / Android SDK</span>
+            <span class="tech-pill">TensorFlow Lite</span>
+            <span class="tech-pill">Claude API</span>
+            <span class="tech-pill">Groq API</span>
+            <span class="tech-pill">Firebase</span>
+            <span class="tech-pill">Google Maps</span>
+            <span class="tech-pill">Supabase</span>
+            <span class="tech-pill">WorkManager</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Modon-Mitra/Suraksha-AI" target="_blank" rel="noopener" class="proj-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </a>
+            <a href="https://github.com/Modon-Mitra/Suraksha-AI/releases/download/v2.0/app-debug.apk" target="_blank" rel="noopener" class="proj-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Android APK
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEDISENSE AI -->
+      <div class="project-card featured reveal" style="transition-delay:.1s">
+        <div class="project-header">
+          <div class="project-icon-wrap">🩺</div>
+          <div class="project-tags">
+            <span class="project-tag">Healthcare AI</span>
+            <span class="project-tag">NLP</span>
+            <span class="project-tag">Voice</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <span class="project-status status-live">Web app developed · AI model integrated</span>
+          <h3 class="project-title">MediSense AI — Healthcare Decision Support System</h3>
+          <p class="project-desc">An AI-powered clinical decision-support app that predicts likely diseases from user-reported symptoms using a fine-tuned BioClinicalBERT model, with NLP-based symptom extraction and normalization. It returns the top three diagnoses with confidence scores, takes patient context into account, and adds medicine information with age-based dosage guidance.</p>
+          <ul class="project-points">
+            <li>Voice-based symptom input with <strong>OpenAI Whisper</strong> and spoken result summaries with <strong>gTTS</strong>, so it works through text and speech.</li>
+            <li>REST APIs built with <strong>FastAPI</strong>; <strong>PostgreSQL</strong> stores prediction history.</li>
+          </ul>
+          <div class="project-metrics">
+            <div class="metric"><b>Top-3</b><span>predictions</span></div>
+            <div class="metric"><b>516</b><span>disease classes</span></div>
+            <div class="metric"><b>~90%</b><span>prediction accuracy</span></div>
+          </div>
+          <div class="project-tech">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">PyTorch</span>
+            <span class="tech-pill">BioClinicalBERT</span>
+            <span class="tech-pill">Hugging Face</span>
+            <span class="tech-pill">FastAPI</span>
+            <span class="tech-pill">PostgreSQL</span>
+            <span class="tech-pill">Whisper</span>
+            <span class="tech-pill">gTTS</span>
+            <span class="tech-pill">Pandas</span>
+            <span class="tech-pill">NumPy</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Modon-Mitra/Medisense_AI" target="_blank" rel="noopener" class="proj-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
       <!-- ENERGY MANAGEMENT -->
       <div class="project-card reveal" style="transition-delay:.2s">
         <div class="project-header">
@@ -1145,6 +1314,7 @@ footer{
           </div>
         </div>
         <div class="project-body">
+          <span class="project-status status-live">Team project · Apr – Aug 2025</span>
           <h3 class="project-title">Unified AI Energy Management System</h3>
           <p class="project-desc">Web-based energy platform using a 6-agent LangGraph architecture with Gemini API — autonomously managing generation, storage, distribution, consumption, maintenance, and pricing with real-time weather and renewable energy data.</p>
           <div class="project-tech">
@@ -1200,12 +1370,13 @@ footer{
     </div>
   </div>
 
-  <div class="cert-card reveal" style="transition-delay:.2s" onclick="">
-    <div class="cert-thumb"><div class="cert-thumb-overlay"></div>➕</div>
+  <div class="cert-card reveal" style="transition-delay:.2s">
+    <a class="cert-link" href="https://github.com/Modon-Mitra/certificates/blob/main/Completion%20Certificate%20_%20AI%20AGENT%20SkillsBuild.pdf" target="_blank" rel="noopener" aria-label="Open IBM SkillsBuild certificate"></a>
+    <div class="cert-thumb icon-thumb"><div class="cert-thumb-overlay"></div>🤖</div>
     <div class="cert-info">
-      <div class="cert-title">More Coming Soon</div>
-      <div class="cert-issuer">Add future certificates here</div>
-      <div class="cert-reg">Drop image → update onclick</div>
+      <div class="cert-title">IBM SkillsBuild — Become an AI Agent Architect</div>
+      <div class="cert-issuer">IBM SkillsBuild · Completion Certificate</div>
+      <div class="cert-reg">Completed 09 Jul 2025</div>
     </div>
   </div>
 
@@ -1229,12 +1400,18 @@ footer{
     <!-- SKILL MATCHER -->
     <div class="ml-panel active reveal" id="panel-skill">
       <div class="ml-card">
-        <p class="ml-subtitle">Type a job role and the AI will analyze how well Abhijeet's skills match it, with a breakdown by category.</p>
+        <p class="ml-subtitle">Type a job role and the model will rank which of Abhijeet's skills match it best.</p>
+        <div class="chips" data-target="skill-input" data-run="runSkillMatch">
+          <button class="chip" type="button">AI Engineer</button>
+          <button class="chip" type="button">Healthcare AI Engineer</button>
+          <button class="chip" type="button">Cybersecurity Analyst</button>
+          <button class="chip" type="button">Android Developer</button>
+        </div>
         <div class="ml-input-group">
           <input class="ml-input" id="skill-input" type="text" placeholder="e.g. AI Engineer, Cybersecurity Analyst, Backend Developer..." onkeydown="if(event.key==='Enter')runSkillMatch()"/>
-          <button class="btn-ml" onclick="runSkillMatch()">Match →</button>
+          <button class="btn-ml" id="skill-btn" onclick="runSkillMatch()">Match →</button>
         </div>
-        <div class="ml-result" id="skill-result">Results will appear here after you enter a role above...</div>
+        <div class="ml-result" id="skill-result" aria-live="polite">Results will appear here after you enter a role above...</div>
       </div>
     </div>
 
@@ -1242,11 +1419,16 @@ footer{
     <div class="ml-panel" id="panel-sentiment">
       <div class="ml-card">
         <p class="ml-subtitle">Enter any text — a comment, review, or message — and the model will analyze its emotional tone.</p>
+        <div class="chips" data-target="sentiment-input" data-run="runSentiment">
+          <button class="chip" type="button">Brilliant work, very impressive!</button>
+          <button class="chip" type="button">The design needs improvement.</button>
+          <button class="chip" type="button">Interesting projects overall.</button>
+        </div>
         <div class="ml-input-group">
           <input class="ml-input" id="sentiment-input" type="text" placeholder="Type any feedback or message to analyze..." onkeydown="if(event.key==='Enter')runSentiment()"/>
-          <button class="btn-ml" onclick="runSentiment()">Analyze →</button>
+          <button class="btn-ml" id="sentiment-btn" onclick="runSentiment()">Analyze →</button>
         </div>
-        <div class="ml-result" id="sentiment-result">Sentiment result will appear here...</div>
+        <div class="ml-result" id="sentiment-result" aria-live="polite">Sentiment result will appear here...</div>
       </div>
     </div>
 
@@ -1254,12 +1436,17 @@ footer{
     <div class="ml-panel" id="panel-chat">
       <div class="ml-card">
         <p class="ml-subtitle">Ask me anything about Abhijeet — his background, projects, skills, or interests.</p>
-        <div class="chat-window" id="chat-messages">
-          <div class="chat-msg bot"><span class="bot-name">Abhijeet AI: </span>Hi! I'm trained on Abhijeet's portfolio. Ask me about his skills, projects, or background!</div>
+        <div class="chat-window" id="chat-messages" aria-live="polite">
+          <div class="chat-msg bot"><span class="bot-name">Abhijeet AI: </span>Hi! I'm a small ML model trained on Abhijeet's portfolio. Ask me about his skills, projects, or background!</div>
+        </div>
+        <div class="chips" data-target="chat-input" data-run="sendChat">
+          <button class="chip" type="button">What projects have you built?</button>
+          <button class="chip" type="button">Tell me about MediSense AI</button>
+          <button class="chip" type="button">How can I contact you?</button>
         </div>
         <div class="ml-input-group">
           <input class="ml-input" id="chat-input" type="text" placeholder="What projects has Abhijeet built?..." onkeydown="if(event.key==='Enter')sendChat()"/>
-          <button class="btn-ml" onclick="sendChat()">Send →</button>
+          <button class="btn-ml" id="chat-btn" onclick="sendChat()">Send →</button>
         </div>
       </div>
     </div>
@@ -1277,20 +1464,20 @@ footer{
       <div class="comment-form-card reveal-left">
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Your Name *</label>
-            <input class="form-input" id="c-name" type="text" placeholder="John Doe"/>
+            <label class="form-label" for="c-name">Your Name *</label>
+            <input class="form-input" id="c-name" type="text" maxlength="80" autocomplete="name" placeholder="John Doe"/>
           </div>
           <div class="form-group">
-            <label class="form-label">Email (optional)</label>
-            <input class="form-input" id="c-email" type="email" placeholder="john@example.com"/>
+            <label class="form-label" for="c-email">Email (optional, never shown publicly)</label>
+            <input class="form-input" id="c-email" type="email" maxlength="120" autocomplete="email" placeholder="john@example.com"/>
           </div>
         </div>
         <div class="form-group" style="margin-bottom:1.2rem;">
-          <label class="form-label">Message *</label>
-          <textarea class="form-input" id="c-message" placeholder="Share your thoughts, feedback, or just say hi!"></textarea>
+          <label class="form-label" for="c-message">Message *</label>
+          <textarea class="form-input" id="c-message" maxlength="2000" placeholder="Share your thoughts, feedback, or just say hi!"></textarea>
         </div>
-        <button class="btn-primary" onclick="submitComment()" style="width:100%;justify-content:center;">Send Message →</button>
-        <p class="submit-notice" id="form-notice"></p>
+        <button class="btn-primary" id="c-btn" onclick="submitComment()" style="width:100%;justify-content:center;">Send Message →</button>
+        <p class="submit-notice" id="form-notice" role="status"></p>
       </div>
       <div class="comments-feed reveal-right" id="comments-list">
         <p style="color:var(--muted);font-size:.88rem;">Loading messages...</p>
@@ -1307,7 +1494,7 @@ footer{
     <li><a href="tel:+918583879579">+91 85838 79579</a></li>
     <li><a href="https://www.linkedin.com/in/aviijit-sengupta-3714b125b/" target="_blank">LinkedIn</a></li>
   </ul>
-  <p class="footer-copy">© 2025 Abhijeet Sengupta · Built with <span>FastAPI + PostgreSQL</span> · Kolkata, India</p>
+  <p class="footer-copy">© 2026 Abhijeet Sengupta · Built with <span>FastAPI + PostgreSQL</span> · Kolkata, India</p>
 </footer>
 
 <!-- ═══ CERTIFICATE LIGHTBOX ═══ -->
@@ -1345,11 +1532,8 @@ document.addEventListener('mousemove',e=>{
 /* ══════════════════════════════════
    LOADER
 ══════════════════════════════════ */
-window.addEventListener('load',()=>{
-  setTimeout(()=>{
-    document.body.classList.add('loaded');
-  },2400);
-});
+// Don't wait for every image/font: a short branded intro, then reveal.
+setTimeout(()=>document.body.classList.add('loaded'),1000);
 
 /* ══════════════════════════════════
    PARTICLE CANVAS
@@ -1400,7 +1584,7 @@ drawParticles();
 /* ══════════════════════════════════
    MARQUEE
 ══════════════════════════════════ */
-const marqueeItems=['Python','Multi-Agent AI','Quantum Cryptography','LangGraph','Android Dev','Qiskit','TensorFlow Lite','Firebase','FastAPI','PostgreSQL','Claude API','Groq API','Google Maps','Supabase','Tailwind CSS'];
+const marqueeItems=['Python','Multi-Agent AI','BioClinicalBERT','Quantum Cryptography','LangGraph','PyTorch','Hugging Face','Android Dev','Qiskit','Whisper','TensorFlow Lite','Firebase','FastAPI','PostgreSQL','Gemini API','Claude API','Google Maps','Tailwind CSS'];
 const track=document.getElementById('marquee-track');
 const doubled=[...marqueeItems,...marqueeItems];
 track.innerHTML=doubled.map(t=>`<span class="marquee-item">${t}</span>`).join('');
@@ -1408,7 +1592,7 @@ track.innerHTML=doubled.map(t=>`<span class="marquee-item">${t}</span>`).join(''
 /* ══════════════════════════════════
    TYPED TEXT
 ══════════════════════════════════ */
-const roles=['AI Systems Developer','Quantum Cryptographer','Multi-Agent Architect','Security Engineer','Android Developer'];
+const roles=['AI Systems Developer','Healthcare AI Builder','Quantum Cryptographer','Multi-Agent Architect','Security Engineer','Android Developer'];
 let ri=0,ci=0,del=false;
 function type(){
   const el=document.getElementById('typed');
@@ -1423,7 +1607,7 @@ function type(){
   }
   setTimeout(type,del?55:100);
 }
-setTimeout(type,2800);
+setTimeout(type,1500);
 
 /* ══════════════════════════════════
    SCROLL REVEAL
@@ -1455,30 +1639,71 @@ const barObs=new IntersectionObserver(entries=>{
 document.querySelectorAll('.skills-wrap').forEach(el=>barObs.observe(el));
 
 /* ══════════════════════════════════
+   API HELPERS
+══════════════════════════════════ */
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function api(path,opts={},timeoutMs=60000){
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),timeoutMs);
+  try{
+    const r=await fetch(API+path,{...opts,signal:ctrl.signal});
+    let data=null; try{data=await r.json();}catch(_){}
+    if(!r.ok){
+      const err=new Error(data&&typeof data.detail==='string'?data.detail:'Request failed ('+r.status+')');
+      err.status=r.status; throw err;
+    }
+    return data;
+  } finally { clearTimeout(timer); }
+}
+const post=(path,body,ms)=>api(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})},ms);
+
+function friendlyError(e){
+  if(e&&e.name==='AbortError') return 'The server took too long to answer. It may be waking up — please try again in a moment.';
+  if(e&&e.status) return e.message;
+  return 'Could not reach the server. If it has been idle it may be waking up — please try again in about a minute.';
+}
+
+/* Free hosting puts the API to sleep when idle; tell visitors instead of failing silently. */
+const toast=document.getElementById('toast');
+const showToast=m=>{document.getElementById('toast-text').textContent=m;toast.classList.add('show');};
+const hideToast=()=>toast.classList.remove('show');
+const wakeTimer=setTimeout(()=>showToast('Waking up the server (free hosting) — the AI tools and messages may take up to a minute on first use.'),3500);
+api('/health',{},90000).catch(()=>{}).finally(()=>{clearTimeout(wakeTimer);hideToast();});
+
+const setBusy=(el,btn,msg)=>{el.classList.remove('has-result');el.innerHTML='<span class="spinner"></span><span class="state-muted">'+msg+'</span>';if(btn)btn.disabled=true;};
+const errorBox=(el,e)=>{el.classList.remove('has-result');el.innerHTML='<span class="state-error">'+esc(friendlyError(e))+'</span>';};
+
+/* ══════════════════════════════════
    VISITOR COUNT
 ══════════════════════════════════ */
 async function loadVisitorCount(){
+  const el=document.getElementById('visitor-count');
   try{
-    await fetch(`${API}/visitors/log`,{method:'POST'});
-    const r=await fetch(`${API}/visitors/count`);
-    const d=await r.json();
-    document.getElementById('visitor-count').textContent=`${d.total_visitors} visitors`;
-  }catch(e){
-    document.getElementById('visitor-count').textContent='Live';
-  }
+    let counted=false; try{counted=sessionStorage.getItem('counted')==='1';}catch(_){}
+    if(!counted){ await api('/visitors/log',{method:'POST'}); try{sessionStorage.setItem('counted','1');}catch(_){} }
+    const d=await api('/visitors/count');
+    el.textContent=`${d.total_visitors} visitors`;
+  }catch(e){ el.textContent='Live'; }
 }
 loadVisitorCount();
 
 /* ══════════════════════════════════
-   ML TABS
+   ML TABS + EXAMPLE CHIPS
 ══════════════════════════════════ */
 function switchTab(id){
-  const tabs=document.querySelectorAll('.ml-tab');
   const ids=['skill','sentiment','chat'];
-  tabs.forEach((t,i)=>t.classList.toggle('active',ids[i]===id));
+  document.querySelectorAll('.ml-tab').forEach((t,i)=>{const on=ids[i]===id;t.classList.toggle('active',on);t.setAttribute('aria-selected',on);});
   document.querySelectorAll('.ml-panel').forEach(p=>p.classList.remove('active'));
   document.getElementById('panel-'+id).classList.add('active');
 }
+document.querySelectorAll('.chips').forEach(group=>{
+  group.addEventListener('click',e=>{
+    const chip=e.target.closest('.chip'); if(!chip) return;
+    document.getElementById(group.dataset.target).value=chip.textContent;
+    window[group.dataset.run]();
+  });
+});
 
 /* ══════════════════════════════════
    SKILL MATCH
@@ -1486,25 +1711,24 @@ function switchTab(id){
 async function runSkillMatch(){
   const q=document.getElementById('skill-input').value.trim();
   if(!q)return;
-  const el=document.getElementById('skill-result');
-  el.innerHTML='<span style="color:var(--muted)">Analyzing match...</span>';
+  const el=document.getElementById('skill-result'), btn=document.getElementById('skill-btn');
+  setBusy(el,btn,'Analyzing match...');
   try{
-    const r=await fetch(`${API}/ml/skill-match`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({job_role:q})});
-    const d=await r.json();
-    if(d.matches){
-      el.classList.add('has-result');
-      el.innerHTML=`<div style="color:var(--cyan);margin-bottom:1rem;font-size:.8rem;">Match for: <strong style="color:var(--text)">${q}</strong></div>`+
+    const d=await post('/ml/skill-match',{job_role:q});
+    el.classList.add('has-result');
+    if(!d.matches||!d.matches.length){
+      el.innerHTML=`<span class="state-muted">No strong match for “${esc(q)}”. Try a more specific role, e.g. “AI Engineer”.</span>`;
+    } else {
+      el.innerHTML=`<div style="color:var(--cyan);margin-bottom:1rem;font-size:.8rem;">Match for: <strong style="color:var(--text)">${esc(q)}</strong></div>`+
         d.matches.map(m=>`
           <div class="match-result-item">
-            <div class="match-label-row"><span class="match-skill-name">${m.skill}</span><span class="match-pct">${m.score}%</span></div>
-            <div class="match-bar"><div class="match-fill" style="width:${m.score}%"></div></div>
+            <div class="match-label-row"><span class="match-skill-name">${esc(m.skill)}</span><span class="match-pct">${m.score}%</span></div>
+            <div class="match-bar"><div class="match-fill" data-w="${m.score}"></div></div>
           </div>`).join('');
-    } else {
-      el.innerHTML=`<span style="color:var(--muted)">${d.result||'ML model training in progress. Check back soon!'}</span>`;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.match-fill').forEach(f=>f.style.width=f.dataset.w+'%')));
     }
-  }catch(e){
-    el.innerHTML='<span style="color:var(--muted)">Backend not reachable. Start the server first!</span>';
-  }
+  }catch(e){ errorBox(el,e); }
+  finally{ btn.disabled=false; }
 }
 
 /* ══════════════════════════════════
@@ -1513,100 +1737,130 @@ async function runSkillMatch(){
 async function runSentiment(){
   const q=document.getElementById('sentiment-input').value.trim();
   if(!q)return;
-  const el=document.getElementById('sentiment-result');
-  el.innerHTML='<span style="color:var(--muted)">Analyzing sentiment...</span>';
+  const el=document.getElementById('sentiment-result'), btn=document.getElementById('sentiment-btn');
+  setBusy(el,btn,'Analyzing sentiment...');
   try{
-    const r=await fetch(`${API}/ml/sentiment`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:q})});
-    const d=await r.json();
+    const d=await post('/ml/sentiment',{text:q});
     const cls=d.sentiment==='Positive'?'s-positive':d.sentiment==='Negative'?'s-negative':'s-neutral';
     const icon=d.sentiment==='Positive'?'✓':d.sentiment==='Negative'?'✗':'~';
     const pct=d.score?Math.round(d.score*100):0;
     const fillColor=d.sentiment==='Positive'?'var(--green)':d.sentiment==='Negative'?'var(--pink)':'var(--muted)';
     el.classList.add('has-result');
     el.innerHTML=`
-      <div style="margin-bottom:.8rem;color:var(--text2);font-family:var(--font-body);">"${q}"</div>
+      <div style="margin-bottom:.8rem;color:var(--text2);font-family:var(--font-body);">“${esc(q)}”</div>
       <div class="sentiment-row">
-        <span class="s-badge ${cls}">${icon} ${d.sentiment||'Neutral'}</span>
+        <span class="s-badge ${cls}">${icon} ${esc(d.sentiment||'Neutral')}</span>
         ${pct?`<div class="score-bar-wrap"><div style="font-size:.7rem;color:var(--muted)">Confidence: ${pct}%</div><div class="score-bar"><div class="score-fill" style="width:${pct}%;background:${fillColor}"></div></div></div>`:''}
       </div>`;
-  }catch(e){
-    el.innerHTML='<span style="color:var(--muted)">ML model coming in Phase 4!</span>';
-  }
+  }catch(e){ errorBox(el,e); }
+  finally{ btn.disabled=false; }
 }
 
 /* ══════════════════════════════════
    CHATBOT
 ══════════════════════════════════ */
 async function sendChat(){
-  const input=document.getElementById('chat-input');
+  const input=document.getElementById('chat-input'), btn=document.getElementById('chat-btn');
   const q=input.value.trim();
   if(!q)return;
   const msgs=document.getElementById('chat-messages');
-  msgs.innerHTML+=`<div class="chat-msg user">${q}</div>`;
+  msgs.insertAdjacentHTML('beforeend',`<div class="chat-msg user">${esc(q)}</div>`);
   input.value='';
-  msgs.scrollTop=msgs.scrollHeight;
   const thinking=document.createElement('div');
   thinking.className='chat-msg bot';
-  thinking.innerHTML='<span class="bot-name">Abhijeet AI: </span><span style="color:var(--muted)">Thinking...</span>';
+  thinking.innerHTML='<span class="bot-name">Abhijeet AI: </span><span class="spinner"></span><span style="color:var(--muted)">Thinking...</span>';
   msgs.appendChild(thinking);
   msgs.scrollTop=msgs.scrollHeight;
+  btn.disabled=true;
   try{
-    const r=await fetch(`${API}/ml/chat`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
-    const d=await r.json();
-    thinking.innerHTML=`<span class="bot-name">Abhijeet AI: </span>${d.answer}`;
+    const d=await post('/ml/chat',{question:q});
+    thinking.innerHTML=`<span class="bot-name">Abhijeet AI: </span>${esc(d.answer)}`;
   }catch(e){
-    thinking.innerHTML='<span class="bot-name">Abhijeet AI: </span>I\'m still being trained! Phase 5 will bring me to life.';
-  }
+    thinking.innerHTML=`<span class="bot-name">Abhijeet AI: </span><span class="state-error">${esc(friendlyError(e))}</span>`;
+  }finally{ btn.disabled=false; }
   msgs.scrollTop=msgs.scrollHeight;
 }
 
 /* ══════════════════════════════════
    COMMENTS
 ══════════════════════════════════ */
+function timeAgo(iso){
+  const d=new Date(iso); if(isNaN(d)) return '';
+  const sec=Math.round((Date.now()-d)/1000);
+  if(sec<60) return 'just now';
+  if(sec<3600) return Math.floor(sec/60)+' min ago';
+  if(sec<86400) return Math.floor(sec/3600)+' h ago';
+  return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+}
+
 async function submitComment(){
   const name=document.getElementById('c-name').value.trim();
   const email=document.getElementById('c-email').value.trim();
   const message=document.getElementById('c-message').value.trim();
-  const notice=document.getElementById('form-notice');
+  const notice=document.getElementById('form-notice'), btn=document.getElementById('c-btn');
   if(!name||!message){notice.style.color='var(--pink)';notice.textContent='Please fill in name and message.';return;}
-  notice.style.color='var(--muted)';notice.textContent='Sending...';
+  notice.style.color='var(--muted)';notice.textContent='Sending... (the first message can take a moment if the server is asleep)';
+  btn.disabled=true;
   try{
-    await fetch(`${API}/comments/add`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,message})});
-    document.getElementById('c-name').value='';
-    document.getElementById('c-email').value='';
-    document.getElementById('c-message').value='';
+    await post('/comments/add',{name,email,message});
+    ['c-name','c-email','c-message'].forEach(id=>document.getElementById(id).value='');
     notice.style.color='var(--green)';notice.textContent='Message sent! Thank you ✓';
-    setTimeout(()=>notice.textContent='',3000);
+    setTimeout(()=>notice.textContent='',4000);
     loadComments();
   }catch(e){
-    notice.style.color='var(--pink)';notice.textContent='Could not send. Error in backend.';
-  }
+    notice.style.color='var(--pink)';notice.textContent=friendlyError(e);
+  }finally{ btn.disabled=false; }
 }
 
 async function loadComments(){
   const list=document.getElementById('comments-list');
   try{
-    const r=await fetch(`${API}/comments/all`);
-    const comments=await r.json();
+    const comments=await api('/comments/all');
     if(!Array.isArray(comments)||!comments.length){
       list.innerHTML='<p style="color:var(--muted);font-size:.88rem;text-align:center;padding:2rem 0;">No messages yet — be the first!</p>';
       return;
     }
-    const sentClass=s=>s==='Positive'?'s-positive':s==='Negative'?'s-negative':'s-neutral';
+    const sentClass=v=>v==='Positive'?'s-positive':v==='Negative'?'s-negative':'s-neutral';
     list.innerHTML=comments.map(c=>`
       <div class="comment-item">
         <div class="comment-meta">
-          <span class="comment-author">${c.name}</span>
-          <span class="comment-date">${new Date(c.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span>
+          <div class="comment-head">
+            <span class="avatar">${esc((c.name||'?').trim().charAt(0).toUpperCase())}</span>
+            <span class="comment-author">${esc(c.name)}</span>
+          </div>
+          <span class="comment-date">${esc(timeAgo(c.created_at))}</span>
         </div>
-        <div class="comment-text">${c.message}</div>
-        ${c.sentiment&&c.sentiment!=='Pending'?`<span class="comment-s-tag s-badge ${sentClass(c.sentiment)}">${c.sentiment}</span>`:''}
+        <div class="comment-text">${esc(c.message)}</div>
+        ${c.sentiment&&c.sentiment!=='Pending'?`<span class="comment-s-tag s-badge ${sentClass(c.sentiment)}">${esc(c.sentiment)}</span>`:''}
       </div>`).join('');
   }catch(e){
-    list.innerHTML='<p style="color:var(--muted);font-size:.88rem;text-align:center;padding:2rem 0;">Your message will show here.</p>';
+    list.innerHTML=`<div style="text-align:center;padding:2rem 0;"><p class="state-error" style="font-size:.88rem;">${esc(friendlyError(e))}</p><button class="retry-btn" type="button" onclick="loadComments()">Try again</button></div>`;
   }
 }
 loadComments();
+
+/* ══════════════════════════════════
+   UI: cursor (mouse only), mobile menu, scroll progress, card spotlight
+══════════════════════════════════ */
+if(window.matchMedia('(hover:hover) and (pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+  document.documentElement.classList.add('has-cursor');
+}
+const navToggle=document.getElementById('nav-toggle'), navList=document.getElementById('nav-links');
+function setMenu(open){navList.classList.toggle('open',open);navToggle.setAttribute('aria-expanded',open);navToggle.setAttribute('aria-label',open?'Close menu':'Open menu');}
+navToggle.addEventListener('click',()=>setMenu(!navList.classList.contains('open')));
+navList.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
+
+const bar=document.getElementById('scroll-progress');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%';},{passive:true});
+
+document.querySelectorAll('.project-card').forEach(card=>{
+  card.addEventListener('pointermove',e=>{
+    const r=card.getBoundingClientRect();
+    card.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    card.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+});
 
 /* ══════════════════════════════════
    CLICK TRACKING + NAV (single observer)

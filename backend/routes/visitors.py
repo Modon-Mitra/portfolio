@@ -1,34 +1,28 @@
-from fastapi import APIRouter, Request, Depends
+from fastapi import APIRouter, Depends, Request
 from sqlalchemy.orm import Session
-from database import SessionLocal, Visitor
+
+from database import Visitor, get_db
+from security import client_ip, require_admin
 
 router = APIRouter()
 
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
 
 @router.post("/log")
 def log_visitor(request: Request, db: Session = Depends(get_db)):
-    visitor = Visitor(
-        ip_address=request.client.host,
-        device=request.headers.get("user-agent", "unknown")[:200],
-    )
-    db.add(visitor)
+    db.add(Visitor(ip_address=client_ip(request),
+                   device=request.headers.get("user-agent", "unknown")[:200]))
     db.commit()
     return {"status": "logged"}
 
+
 @router.get("/count")
 def get_visitor_count(db: Session = Depends(get_db)):
-    count = db.query(Visitor).count()
-    return {"total_visitors": count}
+    return {"total_visitors": db.query(Visitor).count()}
 
-@router.get("/recent")
+
+@router.get("/recent", dependencies=[Depends(require_admin)])
 def get_recent_visitors(db: Session = Depends(get_db)):
-    visitors = db.query(Visitor).order_by(
-        Visitor.visited_at.desc()
-    ).limit(20).all()
-    return visitors
+    rows = db.query(Visitor).order_by(Visitor.visited_at.desc()).limit(20).all()
+    return [{"id": v.id, "ip_address": v.ip_address, "device": v.device,
+             "visited_at": v.visited_at.isoformat() + "Z" if v.visited_at else None}
+            for v in rows]

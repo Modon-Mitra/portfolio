@@ -1,72 +1,63 @@
-from fastapi import APIRouter
-from pydantic import BaseModel
-import pickle, os
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, Field
 from sklearn.metrics.pairwise import cosine_similarity
+
+import model_store
 
 router = APIRouter()
 
-# ── Load models ──
-BASE = os.path.join(os.path.dirname(__file__), '..', 'saved_models')
 
-def load(name):
-    path = os.path.join(BASE, name)
-    if os.path.exists(path):
-        with open(path, 'rb') as f:
-            return pickle.load(f)
-    return None
-
-sentiment_model  = load('sentiment_model.pkl')
-skill_model      = load('skill_matcher.pkl')
-chatbot_model    = load('chatbot.pkl')
-
-# ── Schemas ──
 class SkillQuery(BaseModel):
-    job_role: str
+    job_role: str = Field(min_length=1, max_length=200)
+
 
 class SentimentQuery(BaseModel):
-    text: str
+    text: str = Field(min_length=1, max_length=2000)
+
 
 class ChatQuery(BaseModel):
-    question: str
+    question: str = Field(min_length=1, max_length=500)
+
+
+def _need(key: str):
+    model = model_store.get(key)
+    if model is None:
+        raise HTTPException(status_code=503, detail="This AI model is unavailable right now.")
+    return model
+
 
 # ── SKILL MATCH ──
 @router.post("/skill-match")
 def skill_match(query: SkillQuery):
-    if not skill_model:
-        return {"result": "Model not loaded yet."}
-    vec = skill_model['vectorizer'].transform([query.job_role])
-    sims = cosine_similarity(vec, skill_model['skill_vectors'])[0]
-    ranked = sorted(
-        zip(skill_model['skill_names'], sims),
-        key=lambda x: x[1], reverse=True
-    )[:6]
-    matches = [
-        {"skill": name, "score": min(round(score * 120), 98)}
-        for name, score in ranked if score > 0.03
-    ]
+    m = _need("skill")
+    vec = m["vectorizer"].transform([query.job_role])
+    sims = cosine_similarity(vec, m["skill_vectors"])[0]
+    ranked = sorted(zip(m["skill_names"], sims), key=lambda x: x[1], reverse=True)[:6]
+    matches = [{"skill": name, "score": min(round(float(score) * 120), 98)}
+               for name, score in ranked if score > 0.03]
     return {"matches": matches, "role": query.job_role}
+
 
 # ── SENTIMENT ──
 @router.post("/sentiment")
 def analyze_sentiment(query: SentimentQuery):
-    if not sentiment_model:
-        return {"sentiment": "Neutral", "score": 0.5}
-    pred = sentiment_model.predict([query.text])[0]
-    proba = sentiment_model.predict_proba([query.text])[0]
-    score = float(max(proba))
+    m = _need("sentiment")
+    pred = str(m.predict([query.text])[0])
+    score = float(max(m.predict_proba([query.text])[0]))
     return {"sentiment": pred, "score": round(score, 3)}
+
 
 # ── CHATBOT ──
 @router.post("/chat")
 def chatbot(query: ChatQuery):
-    if not chatbot_model:
-        return {"answer": "Chatbot model not loaded yet!"}
-    vec = chatbot_model['vectorizer'].transform([query.question.lower()])
-    sims = cosine_similarity(vec, chatbot_model['question_vectors'])[0]
+    m = _need("chatbot")
+    vec = m["vectorizer"].transform([query.question.lower()])
+    sims = cosine_similarity(vec, m["question_vectors"])[0]
     best = int(sims.argmax())
     if sims[best] < 0.12:
-        return {"answer": "I'm not sure about that! You can ask Abhijeet directly at abhijeetsengupta30@gmail.com 📧"}
-    return {"answer": chatbot_model['answers'][best]}
+        return {"answer": "I'm not sure about that one! You can ask Abhijeet directly at abhijeetsengupta30@gmail.com"}
+    return {"answer": m["answers"][best]}
+
 
 # ── INTEREST PREDICTOR ──
 @router.post("/predict-interest")
@@ -80,6 +71,6 @@ def predict_interest(data: dict):
         "ml-tools": "AI / ML Integration",
         "certificates": "Academic Background",
         "about": "General Profile",
-        "comments": "Networking"
+        "comments": "Networking",
     }
     return {"predicted_interest": mapping.get(top, "General Interest")}

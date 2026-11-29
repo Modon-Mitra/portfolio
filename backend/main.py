@@ -1,32 +1,83 @@
-from fastapi import FastAPI, Request
-from fastapi.middleware.cors import CORSMiddleware
-from database import init_db
-from routes import visitors, comments, clicks, ml_routes
+import logging
+import os
+from contextlib import asynccontextmanager
 
-app = FastAPI(title="Abhijeet Portfolio API")
+from fastapi import Depends, FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import SQLAlchemyError
+
+import model_store
+from database import db_status, init_db
+from routes import clicks, comments, ml_routes, visitors
+from security import require_admin
+
+logging.basicConfig(level=logging.INFO)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Neither step may stop the API from starting: the AI tools must keep
+    # working even if the database is down, and vice versa.
+    model_store.load_all()
+    init_db()
+    yield
+
+
+app = FastAPI(title="Abhijeet Portfolio API", lifespan=lifespan)
+
+DEFAULT_ORIGINS = [
+    "https://aboutmyselfinapage.netlify.app",
+    "http://localhost:5500",
+    "http://localhost:3000",
+    "http://127.0.0.1:5500",
+]
+# Add more sites without code changes: ALLOWED_ORIGINS="https://a.com,https://b.com"
+extra = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "").split(",") if o.strip()]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "https://aboutmyselfinapage.netlify.app",
-        "http://localhost:5500",
-        "http://localhost:3000",
-        "http://127.0.0.1:5500",
-    ],
+    allow_origins=DEFAULT_ORIGINS + extra,
+    # Netlify deploy previews, e.g. https://abc123--aboutmyselfinapage.netlify.app
+    allow_origin_regex=r"https://[a-z0-9-]+--aboutmyselfinapage\.netlify\.app",
     allow_methods=["*"],
     allow_headers=["*"],
-    allow_credentials=True,
 )
 
-@app.on_event("startup")
-def startup():
-    init_db()
+
+@app.exception_handler(SQLAlchemyError)
+async def db_error_handler(request: Request, exc: SQLAlchemyError):
+    # Handled inside the CORS middleware, so the browser sees a real error
+    # message instead of a confusing "CORS error".
+    logging.getLogger("portfolio.db").error("DB error on %s: %s", request.url.path, exc)
+    return JSONResponse(status_code=503,
+                        content={"detail": "Database is unavailable right now."})
+
 
 app.include_router(visitors.router, prefix="/api/visitors", tags=["Visitors"])
 app.include_router(comments.router, prefix="/api/comments", tags=["Comments"])
 app.include_router(clicks.router, prefix="/api/clicks", tags=["Clicks"])
 app.include_router(ml_routes.router, prefix="/api/ml", tags=["ML"])
 
+
 @app.get("/")
 def root():
-    return {"status": "Abhijeet Portfolio API running ✅"}
+    return {"status": "Abhijeet Portfolio API running"}
+
+
+@app.get("/api/health")
+def health():
+    """Open this URL in a browser to see at a glance what is broken."""
+    db = db_status()
+    return {"api": "ok", "database": {"ok": db["ok"]}, "models": model_store.status()}
+
+
+@app.get("/api/admin/health", dependencies=[Depends(require_admin)])
+def admin_health():
+    """Same as /api/health but includes the database error text."""
+    return {"api": "ok", "database": db_status(), "models": model_store.status()}
+
+
+@app.get("/api/admin/verify", dependencies=[Depends(require_admin)])
+def admin_verify():
+    return {"ok": True}
