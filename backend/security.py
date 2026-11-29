@@ -16,9 +16,9 @@ def client_ip(request: Request) -> str:
     return request.client.host
 
 class RateLimiter:
-    def __init__(self, max_calls: int = 10, period: int = 60):
-        self.max_calls = max_calls
-        self.period = period
+    def __init__(self, max_calls: int = 10, period: int = 60, limit: int = None, window: int = None):
+        self.max_calls = limit if limit is not None else max_calls
+        self.period = window if window is not None else period
         self._calls = defaultdict(list)
 
     def __call__(self, request: Request):
