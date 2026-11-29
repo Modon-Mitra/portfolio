@@ -1,4 +1,6 @@
 import os
+import time
+from collections import defaultdict
 from fastapi import Header, HTTPException, Request
 
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "abhijeet@admin2025")
@@ -12,3 +14,17 @@ def client_ip(request: Request) -> str:
     if forwarded:
         return forwarded.split(",")[0].strip()
     return request.client.host
+
+class RateLimiter:
+    def __init__(self, max_calls: int = 10, period: int = 60):
+        self.max_calls = max_calls
+        self.period = period
+        self._calls = defaultdict(list)
+
+    def __call__(self, request: Request):
+        ip = client_ip(request)
+        now = time.time()
+        self._calls[ip] = [t for t in self._calls[ip] if now - t < self.period]
+        if len(self._calls[ip]) >= self.max_calls:
+            raise HTTPException(status_code=429, detail="Too many requests")
+        self._calls[ip].append(now)
