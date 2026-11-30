@@ -29,7 +29,7 @@ def _need(key: str):
 # ── SKILL MATCH ──
 @router.post("/skill-match")
 def skill_match(query: SkillQuery):
-    m = _need("skill")
+    m = _need("skill_matcher")
     vec = m["vectorizer"].transform([query.job_role])
     sims = cosine_similarity(vec, m["skill_vectors"])[0]
     ranked = sorted(zip(m["skill_names"], sims), key=lambda x: x[1], reverse=True)[:6]
