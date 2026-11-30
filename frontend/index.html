@@ -562,11 +562,11 @@ section{position:relative;z-index:1;}
 .cert-info{padding:1.1rem 1.3rem;}
 .cert-title{
   font-family:var(--font-display);
-  font-size:.92rem;font-weight:700;margin-bottom:.25rem;
+  font-size:.88rem;font-weight:700;margin-bottom:.25rem;
 }
-.cert-issuer{font-size:.75rem;color:var(--muted);}
+.cert-issuer{font-size:.68rem;color:var(--muted);}
 .cert-reg{
-  font-family:var(--font-mono);font-size:.65rem;
+  font-family:var(--font-mono);font-size:.63rem;
   color:var(--cyan);margin-top:.3rem;
 }
 
@@ -1176,7 +1176,6 @@ button:disabled{opacity:.55;pointer-events:none;}
 <div class="section-divider"></div>
 
 <!-- PROJECTS -->
-<!-- PROJECTS -->
 <section id="projects">
   <div class="section-inner">
     <div class="section-label reveal">What I've built</div>
@@ -1370,15 +1369,17 @@ button:disabled{opacity:.55;pointer-events:none;}
     </div>
   </div>
 
-  <div class="cert-card reveal" style="transition-delay:.2s">
-    <a class="cert-link" href="https://github.com/Modon-Mitra/certificates/blob/main/Completion%20Certificate%20_%20AI%20AGENT%20SkillsBuild.pdf" target="_blank" rel="noopener" aria-label="Open IBM SkillsBuild certificate"></a>
-    <div class="cert-thumb icon-thumb"><div class="cert-thumb-overlay"></div>🤖</div>
-    <div class="cert-info">
-      <div class="cert-title">IBM SkillsBuild — Become an AI Agent Architect</div>
-      <div class="cert-issuer">IBM SkillsBuild · Completion Certificate</div>
-      <div class="cert-reg">Completed 09 Jul 2025</div>
+  <div class="cert-card reveal" style="transition-delay:.2s" onclick="openCert('certificates/ibm-skillbuild.jpg','IBM SkillsBuild — Become an AI Architect','IBM SkillsBuild · Completion Certificate · Completed 09 Jul 2025')">
+    <div class="cert-thumb">
+      <img src="certificates/ibm-skillbuild.jpg" alt="IBM Certificate"/>
+      <div class="cert-thumb-overlay"></div>
     </div>
-  </div>
+    <div class="cert-info">
+      <div class="cert-title">IBM SkillsBuild — Become an AI Architect</div>
+      <div class="cert-issuer">IBM SkillsBuild · Completion Certificate</div>
+      <div class="cert-date">Completed 09 Jul 2025</div>
+    </div>
+</div>
 
 </div>
   </div>
